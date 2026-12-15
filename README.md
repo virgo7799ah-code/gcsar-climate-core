@@ -10,6 +10,7 @@
 | `python/gcsar_climate/` | النسخة المقابلة بلغة Python للتحليل والمحاكاة |
 | `data/` | المعاملات وإحصاءات التحقق |
 | `tests/` | حالات المطابقة المرجعية (سماحية 1e-9) |
+| `apps/et0-desktop/` | تطبيق سطح مكتب (Electron) لحساب ET₀ المصحح؛ محركه نسخة JavaScript مستقلة تُختبر هنا |
 | `tools/sync.py` | نقل النواة إلى المستودعات التابعة والتحقق من تطابقها |
 
 ## الاستعمال
@@ -35,9 +36,14 @@ out = Engine().correct(site, day)     # نفس أسماء الحقول
 ## الاختبار
 ```sh
 node tests/run.js
+node tests/test_desktop.js
+python tools/sync_desktop.py --check
 python -m unittest discover -s tests
 python tools/build_data_js.py --check
 ```
+
+## تحديث تطبيق سطح المكتب
+بعد أي تعديل على المعاملات: `python tools/sync_desktop.py` ثم `node tests/test_desktop.js`. ملف `.github/workflows/build.yml` داخل `apps/et0-desktop/` لا يعمل هنا؛ لبناء ملف Windows انسخ المجلد إلى مستودع مستقل (انظر README التطبيق).
 
 ## قواعد التعديل
 1. ترتيب الحساب ثابت: تُصحَّح المدخلات أولاً ثم يُعاد حساب ET₀، ولا يُطبَّق معامل على ET₀ النهائي.
