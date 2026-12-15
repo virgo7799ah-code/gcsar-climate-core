@@ -13,9 +13,9 @@ const near = (a, b, l) => assert(Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(
 const cases = require('./correction_parity_cases.json'), E = new eng.Engine(model);
 for (const c of cases) {
   const s = c.site, e = c.expected;
-  const site = { lat: s.lat, lon: s.lon, elevationM: s.elev, siteType: s.site_type, measuredWindFactor: s.measured };
+  const site = { lat: s.lat, lon: s.lon, elev: s.elev, siteType: s.site_type, measuredWindFactor: s.measured };
   const res = E.resolve(site), r = E.correct(site, c.day, res);
   for (const [k, v] of [['tmax', r.tmax], ['tmin', r.tmin], ['tdew', r.tdew], ['rs', r.rs], ['u2', r.u2], ['et0_raw', r.et0Raw], ['et0', r.et0], ['unc', r.unc]]) near(v, e[k], `${s.name} ${c.day.date} ${k}`);
-  assert.strictEqual(r.level, e.level, `${s.name} level`);
+  assert.deepStrictEqual([r.level, res.windSource, res.warnings.length], [e.level, e.wind_source, e.n_warnings], `${s.name} ${c.day.date}`);
 }
 console.log(`PASS  desktop engine parity: ${cases.length} cases`);
