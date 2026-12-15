@@ -1,0 +1,29 @@
+{
+  "name": "et0-nasa-power-desktop",
+  "productName": "ET0 المصحح",
+  "version": "1.0.0",
+  "description": "حساب ET₀ المصحح من بيانات NASA POWER — الهيئة العامة للبحوث العلمية الزراعية",
+  "main": "main.js",
+  "author": "GCSAR",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win portable nsis",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux AppImage"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "sy.gov.gcsar.et0",
+    "productName": "ET0 المصحح",
+    "files": ["main.js", "app/**/*", "build/icon.png"],
+    "icon": "build/icon.png",
+    "win": { "target": ["portable", "nsis"] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
+    "linux": { "target": ["AppImage"], "category": "Science" },
+    "mac": { "category": "public.app-category.education" }
+  }
+}
