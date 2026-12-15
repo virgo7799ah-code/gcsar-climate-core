@@ -5,7 +5,7 @@ const assert = require('assert'), fs = require('fs'), path = require('path'), vm
 const app = path.join(__dirname, '..', 'apps', 'et0-desktop', 'app');
 const eng = require(path.join(app, 'engine.js'));
 const ctx = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(app, 'model.js'), 'utf8'), ctx);
-const model = JSON.parse(JSON.stringify(ctx.window.GCSAR_MODEL)), core = require('../data/correction_coefficients.json');
+const model = JSON.parse(JSON.stringify(ctx.window.GCSAR_MODEL)), core = JSON.parse(JSON.stringify(require('../data/correction_coefficients.json')));
 assert.deepStrictEqual(model, core, 'apps/et0-desktop/app/model.js differs from data/correction_coefficients.json');
 console.log('PASS  desktop model.js equals the core coefficients');
 
